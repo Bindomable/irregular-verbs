@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Irregular Verbs" />
+  <meta name="description" content="Aplicación PWA para practicar verbos irregulares en inglés." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Irregular Verbs Game</title>
+  <style>
+    :root{
+      --bg:#f1f5f9; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:#cbd5e1;
+      --primary:#0f172a; --primaryText:#ffffff; --okBg:#dcfce7; --okBd:#4ade80;
+      --badBg:#fee2e2; --badBd:#f87171; --soft:#f8fafc; --accent:#e2e8f0;
+      --shadow:0 10px 30px rgba(15,23,42,.08); --radius:24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; line-height:1.35;
+    }
+    .wrap{max-width:720px; margin:0 auto; padding:16px 14px 32px}
+    .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-bottom:14px}
+    h1{margin:0; font-size:28px; line-height:1.05}
+    h2{margin:0 0 10px 0; font-size:14px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
+    p{margin:8px 0}
+    .sub{color:var(--muted); font-size:14px}
+    .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px}
+    .stat{background:var(--soft); border-radius:18px; padding:12px; text-align:center}
+    .stat .label{font-size:12px; color:var(--muted)}
+    .stat .value{font-size:22px; font-weight:700; margin-top:4px}
+    .tabs,.row{display:flex; gap:10px; flex-wrap:wrap}
+    .tabs{margin-top:14px}
+    button, select, input{font:inherit}
+    button{
+      border:none; border-radius:18px; padding:13px 14px; background:var(--accent); color:var(--text);
+      font-weight:600; cursor:pointer; transition:.15s transform,.15s opacity,.15s background; min-height:48px;
+    }
+    button:active{transform:scale(.98)}
+    .btn-primary{background:var(--primary); color:var(--primaryText)}
+    .btn-full{flex:1}
+    .tab.active{background:var(--primary); color:#fff}
+    .tab{flex:1; min-width:120px}
+    .voice-box{display:flex; flex-direction:column; gap:8px}
+    select, input{
+      width:100%; border:1px solid var(--border); border-radius:18px; padding:14px;
+      background:#fff; color:var(--text); min-height:50px;
+    }
+    .question-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
+    .round{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
+    .verb{font-size:40px; font-weight:800; margin-top:6px}
+    .translation{font-size:15px; color:var(--muted); margin-top:4px}
+    .options{display:grid; gap:10px; margin-top:14px}
+    .option{
+      width:100%; text-align:left; border:1px solid var(--border); background:#fff;
+      padding:15px; border-radius:18px; font-weight:600;
+    }
+    .option.correct{background:var(--okBg); border-color:var(--okBd)}
+    .option.incorrect{background:var(--badBg); border-color:var(--badBd)}
+    .answer-box{background:var(--soft); border-radius:18px; padding:14px; margin-top:14px}
+    .answer-box .small{font-size:14px}
+    .flash{
+      text-align:center; border:1px solid #e2e8f0; background:linear-gradient(to bottom,#fff,#f8fafc);
+      border-radius:24px; padding:18px;
+    }
+    .flash .big{font-size:42px; font-weight:800; margin-top:8px}
+    .flash .block{background:#fff; border:1px solid #e2e8f0; border-radius:20px; padding:14px; margin-top:16px}
+    .muted{color:var(--muted)}
+    .check{background:var(--soft); border-radius:18px; padding:14px; font-size:15px; margin-top:12px}
+    .footer-note{font-size:13px; color:var(--muted)}
+    .pill{
+      display:inline-block; padding:8px 10px; border-radius:999px; background:var(--soft);
+      color:var(--muted); font-size:12px; font-weight:700; letter-spacing:.03em;
+    }
+    .install-banner{
+      display:none; align-items:center; justify-content:space-between; gap:12px;
+      background:#e0f2fe; border:1px solid #7dd3fc; border-radius:18px; padding:12px; margin-top:12px;
+    }
+    .install-banner.show{display:flex}
+    .small-btn{padding:10px 12px; min-height:auto; border-radius:14px}
+    @media (max-width:520px){
+      .wrap{padding:12px 10px 24px} .card{padding:15px} .verb{font-size:34px}
+      .flash .big{font-size:36px} .grid3{gap:8px} .stat .value{font-size:20px} h1{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Irregular Verbs Game</h1>
+      <p class="sub">Aplicación PWA para practicar verbos irregulares en inglés desde iPad, iPhone o cualquier navegador moderno.</p>
+
+      <div id="installBanner" class="install-banner">
+        <div class="sub" style="color:#0c4a6e"><strong>Instalar app:</strong> añade esta página a la pantalla de inicio para usarla como una app.</div>
+        <button id="installBtn" class="btn-primary small-btn">Instalar</button>
+      </div>
+
+      <div class="grid3">
+        <div class="stat"><div class="label">Puntos</div><div class="value" id="scoreValue">0</div></div>
+        <div class="stat"><div class="label">Racha</div><div class="value" id="streakValue">0</div></div>
+        <div class="stat"><div class="label">Acierto</div><div class="value" id="accuracyValue">0%</div></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-mode="game">Juego</button>
+        <button class="tab" data-mode="practice">Escribir</button>
+        <button class="tab" data-mode="cards">Tarjetas</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="voice-box">
+        <div>
+          <h2>Pronunciación</h2>
+          <p class="sub">Usa la voz inglesa del navegador o del sistema del iPad. Si al principio no habla, toca una vez un botón de pronunciación.</p>
+        </div>
+        <select id="voiceSelect"></select>
+        <p class="footer-note" id="voiceStatus">Cargando voces…</p>
+      </div>
+    </div>
+
+    <div class="card" id="modeContainer"></div>
+
+    <div class="card">
+      <h2>Uso en iPad</h2>
+      <p class="footer-note">En Safari, toca compartir y luego “Añadir a pantalla de inicio”. En iPadOS funciona como una web-app instalada. En algunos casos el soporte PWA de iOS es más limitado que en Android, pero esta versión está preparada para ambos.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
