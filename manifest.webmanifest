@@ -1,12 +1,12 @@
 {
-  "name": "Irregular Verbs Game",
-  "short_name": "Irregular Verbs",
-  "description": "Aplicación para practicar verbos irregulares en inglés.",
+  "name": "Verb Quest",
+  "short_name": "Verb Quest",
+  "description": "Juego divertido para aprender verbos irregulares en inglés.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f1f5f9",
-  "theme_color": "#0f172a",
+  "background_color": "#faf5ff",
+  "theme_color": "#7c3aed",
   "lang": "es",
   "orientation": "portrait-primary",
   "icons": [

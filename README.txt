@@ -1,19 +1,24 @@
-# Irregular Verbs PWA
+# Verb Quest - PWA v2
 
-Contenido:
-- index.html
-- app.js
-- sw.js
-- manifest.webmanifest
-- icon.svg
-- icon-192.png
-- icon-512.png
+Incluye:
+- Niveles y XP
+- Estrellas
+- Modo juego
+- Modo escribir
+- Modo tarjetas
+- Modo examen
+- Progreso por verbo
+- Medallas
+- Repaso inteligente
+- Modo niña / modo adulto
+- Offline con service worker
 
-## Cómo publicarla rápido
-1. Sube la carpeta a Netlify, Vercel o GitHub Pages.
-2. Abre la URL en Safari en el iPad.
-3. En iPad/iPhone: Compartir → Añadir a pantalla de inicio.
+## Publicación en GitHub Pages
+1. Crea un repositorio.
+2. Sube todos los archivos al directorio raíz.
+3. Ve a Settings > Pages.
+4. Selecciona Deploy from branch > main > /(root).
+5. Guarda.
 
-## Nota importante sobre iPad/iPhone
-El soporte PWA en iOS/iPadOS existe, pero no es idéntico a Android.
-La instalación suele hacerse con “Añadir a pantalla de inicio”, no con un prompt automático.
+## iPad
+Abrir en Safari > Compartir > Añadir a pantalla de inicio.

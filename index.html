@@ -3,135 +3,85 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#7c3aed" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Irregular Verbs" />
-  <meta name="description" content="Aplicación PWA para practicar verbos irregulares en inglés." />
+  <meta name="apple-mobile-web-app-title" content="Verb Quest" />
+  <meta name="description" content="Juego divertido para aprender verbos irregulares en inglés." />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Irregular Verbs Game</title>
+  <title>Verb Quest</title>
   <style>
-    :root{
-      --bg:#f1f5f9; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:#cbd5e1;
-      --primary:#0f172a; --primaryText:#ffffff; --okBg:#dcfce7; --okBd:#4ade80;
-      --badBg:#fee2e2; --badBd:#f87171; --soft:#f8fafc; --accent:#e2e8f0;
-      --shadow:0 10px 30px rgba(15,23,42,.08); --radius:24px;
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-      background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; line-height:1.35;
-    }
-    .wrap{max-width:720px; margin:0 auto; padding:16px 14px 32px}
-    .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-bottom:14px}
-    h1{margin:0; font-size:28px; line-height:1.05}
-    h2{margin:0 0 10px 0; font-size:14px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
-    p{margin:8px 0}
-    .sub{color:var(--muted); font-size:14px}
-    .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px}
-    .stat{background:var(--soft); border-radius:18px; padding:12px; text-align:center}
-    .stat .label{font-size:12px; color:var(--muted)}
-    .stat .value{font-size:22px; font-weight:700; margin-top:4px}
-    .tabs,.row{display:flex; gap:10px; flex-wrap:wrap}
-    .tabs{margin-top:14px}
-    button, select, input{font:inherit}
-    button{
-      border:none; border-radius:18px; padding:13px 14px; background:var(--accent); color:var(--text);
-      font-weight:600; cursor:pointer; transition:.15s transform,.15s opacity,.15s background; min-height:48px;
-    }
-    button:active{transform:scale(.98)}
-    .btn-primary{background:var(--primary); color:var(--primaryText)}
-    .btn-full{flex:1}
-    .tab.active{background:var(--primary); color:#fff}
-    .tab{flex:1; min-width:120px}
-    .voice-box{display:flex; flex-direction:column; gap:8px}
-    select, input{
-      width:100%; border:1px solid var(--border); border-radius:18px; padding:14px;
-      background:#fff; color:var(--text); min-height:50px;
-    }
-    .question-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
-    .round{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
-    .verb{font-size:40px; font-weight:800; margin-top:6px}
-    .translation{font-size:15px; color:var(--muted); margin-top:4px}
-    .options{display:grid; gap:10px; margin-top:14px}
-    .option{
-      width:100%; text-align:left; border:1px solid var(--border); background:#fff;
-      padding:15px; border-radius:18px; font-weight:600;
-    }
-    .option.correct{background:var(--okBg); border-color:var(--okBd)}
-    .option.incorrect{background:var(--badBg); border-color:var(--badBd)}
-    .answer-box{background:var(--soft); border-radius:18px; padding:14px; margin-top:14px}
-    .answer-box .small{font-size:14px}
-    .flash{
-      text-align:center; border:1px solid #e2e8f0; background:linear-gradient(to bottom,#fff,#f8fafc);
-      border-radius:24px; padding:18px;
-    }
-    .flash .big{font-size:42px; font-weight:800; margin-top:8px}
-    .flash .block{background:#fff; border:1px solid #e2e8f0; border-radius:20px; padding:14px; margin-top:16px}
-    .muted{color:var(--muted)}
-    .check{background:var(--soft); border-radius:18px; padding:14px; font-size:15px; margin-top:12px}
-    .footer-note{font-size:13px; color:var(--muted)}
-    .pill{
-      display:inline-block; padding:8px 10px; border-radius:999px; background:var(--soft);
-      color:var(--muted); font-size:12px; font-weight:700; letter-spacing:.03em;
-    }
-    .install-banner{
-      display:none; align-items:center; justify-content:space-between; gap:12px;
-      background:#e0f2fe; border:1px solid #7dd3fc; border-radius:18px; padding:12px; margin-top:12px;
-    }
-    .install-banner.show{display:flex}
-    .small-btn{padding:10px 12px; min-height:auto; border-radius:14px}
-    @media (max-width:520px){
-      .wrap{padding:12px 10px 24px} .card{padding:15px} .verb{font-size:34px}
-      .flash .big{font-size:36px} .grid3{gap:8px} .stat .value{font-size:20px} h1{font-size:24px}
-    }
+    :root{--bg1:#faf5ff;--bg2:#eff6ff;--card:#fff;--text:#1f2937;--muted:#64748b;--purple:#7c3aed;--pink:#ec4899;--blue:#3b82f6;--green:#10b981;--yellow:#f59e0b;--line:#e5e7eb;--soft:#f8fafc;--shadow:0 16px 32px rgba(124,58,237,.12);--radius:24px}
+    *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:linear-gradient(180deg,var(--bg1),var(--bg2));-webkit-font-smoothing:antialiased;line-height:1.35}
+    .wrap{max-width:860px;margin:0 auto;padding:14px 12px 32px}.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+    .card::after{content:"";position:absolute;inset:auto -80px -80px auto;width:180px;height:180px;border-radius:999px;background:radial-gradient(circle, rgba(236,72,153,.12), transparent 60%)}
+    h1{margin:0;font-size:30px;line-height:1.05}h2{margin:0 0 10px 0;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em}p{margin:8px 0}.sub{color:var(--muted);font-size:14px}
+    .hero{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}.mascot{font-size:54px;line-height:1;filter:drop-shadow(0 6px 12px rgba(124,58,237,.18))}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+    .stat{background:linear-gradient(180deg,#fff,#faf5ff);border:1px solid #ede9fe;border-radius:20px;padding:12px;text-align:center}.stat .label{font-size:12px;color:var(--muted)}.stat .value{font-size:22px;font-weight:800;margin-top:4px}
+    .tabs,.row{display:flex;gap:10px;flex-wrap:wrap}.tabs{margin-top:14px}button,select,input{font:inherit}
+    button{border:none;border-radius:18px;padding:13px 14px;min-height:48px;cursor:pointer;font-weight:700;transition:.14s transform,.14s opacity,.14s filter}button:active{transform:scale(.98)}
+    .btn-primary{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff}.btn-secondary{background:#ede9fe;color:#4c1d95}.btn-soft{background:#eff6ff;color:#1d4ed8}.btn-green{background:#dcfce7;color:#166534}.btn-full{flex:1}
+    .tab{flex:1;min-width:110px;background:#f3f4f6;color:#374151}.tab.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff}
+    .pill{display:inline-block;padding:7px 12px;border-radius:999px;background:#f3e8ff;color:#6b21a8;font-size:12px;font-weight:800}
+    select,input{width:100%;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff;color:var(--text);min-height:50px}
+    .question-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.round{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.verb{font-size:42px;font-weight:900;margin-top:4px}.translation{font-size:15px;color:var(--muted);margin-top:4px}
+    .options{display:grid;gap:10px;margin-top:14px}.option{width:100%;text-align:left;border:2px solid #e5e7eb;background:#fff;padding:15px;border-radius:18px;font-weight:700}.option.correct{background:#dcfce7;border-color:#4ade80}.option.incorrect{background:#fee2e2;border-color:#f87171}
+    .answer-box,.check,.exam-summary{background:#f8fafc;border-radius:18px;padding:14px;margin-top:14px;border:1px solid #e2e8f0}
+    .flash{text-align:center;border:1px solid #ede9fe;background:linear-gradient(to bottom,#fff,#faf5ff);border-radius:24px;padding:18px}.flash .big{font-size:44px;font-weight:900;margin-top:8px}.flash .block{background:#fff;border:1px solid #ede9fe;border-radius:20px;padding:14px;margin-top:16px}
+    .muted{color:var(--muted)}.footer-note{font-size:13px;color:var(--muted)}.badge-row,.star-row{display:flex;flex-wrap:wrap;gap:8px}
+    .badge{padding:8px 10px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:800}.badge.locked{background:#e5e7eb;color:#6b7280}
+    .star{font-size:22px}.progress-wrap{height:12px;background:#ede9fe;border-radius:999px;overflow:hidden}.progress-bar{height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));width:0%}
+    .verb-list{display:grid;gap:8px;max-height:360px;overflow:auto;padding-right:4px}.verb-item{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;background:#fff;border:1px solid #ede9fe;border-radius:16px;padding:10px 12px}
+    .small{font-size:12px}.mode-title{display:flex;justify-content:space-between;align-items:center;gap:10px}.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}.piece{position:absolute;top:-18px;width:12px;height:12px;opacity:.9;animation:fall linear forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(560deg);opacity:1}}
+    .install-banner{display:none;align-items:center;justify-content:space-between;gap:12px;background:#ede9fe;border:1px solid #c4b5fd;border-radius:18px;padding:12px;margin-top:12px}.install-banner.show{display:flex}
+    @media (max-width:780px){.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,1fr)}}@media (max-width:520px){.wrap{padding:12px 10px 24px}.card{padding:15px}.verb{font-size:34px}.flash .big{font-size:36px}.grid4{gap:8px}.stat .value{font-size:20px}h1{font-size:24px}}
   </style>
 </head>
 <body>
+  <div class="confetti" id="confetti"></div>
   <div class="wrap">
     <div class="card">
-      <h1>Irregular Verbs Game</h1>
-      <p class="sub">Aplicación PWA para practicar verbos irregulares en inglés desde iPad, iPhone o cualquier navegador moderno.</p>
-
-      <div id="installBanner" class="install-banner">
-        <div class="sub" style="color:#0c4a6e"><strong>Instalar app:</strong> añade esta página a la pantalla de inicio para usarla como una app.</div>
-        <button id="installBtn" class="btn-primary small-btn">Instalar</button>
+      <div class="hero">
+        <div><div class="pill">Verb Quest</div><h1>Aprender inglés jugando</h1><p class="sub">Versión divertida con niveles, estrellas, modo examen, medallas, repaso inteligente y pronunciación.</p></div>
+        <div class="mascot">🦊</div>
       </div>
-
-      <div class="grid3">
-        <div class="stat"><div class="label">Puntos</div><div class="value" id="scoreValue">0</div></div>
+      <div id="installBanner" class="install-banner"><div class="sub"><strong>Instalar app:</strong> añádela a la pantalla de inicio.</div><button id="installBtn" class="btn-primary">Instalar</button></div>
+      <div class="grid4">
+        <div class="stat"><div class="label">Nivel</div><div class="value" id="levelValue">1</div></div>
+        <div class="stat"><div class="label">XP</div><div class="value" id="xpValue">0</div></div>
+        <div class="stat"><div class="label">Estrellas</div><div class="value" id="starsValue">0</div></div>
         <div class="stat"><div class="label">Racha</div><div class="value" id="streakValue">0</div></div>
-        <div class="stat"><div class="label">Acierto</div><div class="value" id="accuracyValue">0%</div></div>
       </div>
-
+      <div style="margin-top:12px"><div class="small muted" style="margin-bottom:6px">Progreso al siguiente nivel</div><div class="progress-wrap"><div class="progress-bar" id="levelBar"></div></div></div>
       <div class="tabs">
         <button class="tab active" data-mode="game">Juego</button>
         <button class="tab" data-mode="practice">Escribir</button>
         <button class="tab" data-mode="cards">Tarjetas</button>
+        <button class="tab" data-mode="exam">Examen</button>
+        <button class="tab" data-mode="progress">Progreso</button>
       </div>
     </div>
 
-    <div class="card">
-      <div class="voice-box">
-        <div>
-          <h2>Pronunciación</h2>
-          <p class="sub">Usa la voz inglesa del navegador o del sistema del iPad. Si al principio no habla, toca una vez un botón de pronunciación.</p>
+    <div class="grid2">
+      <div class="card" id="modeContainer"></div>
+      <div>
+        <div class="card"><h2>Pronunciación</h2><select id="voiceSelect"></select><p class="footer-note" id="voiceStatus">Cargando voces…</p></div>
+        <div class="card"><h2>Medallas</h2><div class="badge-row" id="badgesBox"></div></div>
+        <div class="card">
+          <h2>Configuración</h2>
+          <div class="row"><button class="btn-secondary btn-full" id="childBtn">Modo niña</button><button class="btn-soft btn-full" id="adultBtn">Modo adulto</button></div>
+          <div class="row" style="margin-top:10px"><button class="btn-green btn-full" id="resetBtn">Reiniciar progreso</button></div>
+          <p class="footer-note">El modo niña usa mensajes más lúdicos. El modo adulto usa un tono más neutro.</p>
         </div>
-        <select id="voiceSelect"></select>
-        <p class="footer-note" id="voiceStatus">Cargando voces…</p>
       </div>
     </div>
 
-    <div class="card" id="modeContainer"></div>
-
-    <div class="card">
-      <h2>Uso en iPad</h2>
-      <p class="footer-note">En Safari, toca compartir y luego “Añadir a pantalla de inicio”. En iPadOS funciona como una web-app instalada. En algunos casos el soporte PWA de iOS es más limitado que en Android, pero esta versión está preparada para ambos.</p>
-    </div>
+    <div class="card"><h2>Uso en iPad</h2><p class="footer-note">Ábrela en Safari y usa Compartir → Añadir a pantalla de inicio. Esta PWA también funciona offline.</p></div>
   </div>
-
   <script src="app.js"></script>
 </body>
 </html>
